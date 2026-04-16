@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'auth' => [
+        'url' => rtrim(env('AUTH_SERVICE_URL', 'http://localhost:8001'), '/'),
+    ],
+
 ];

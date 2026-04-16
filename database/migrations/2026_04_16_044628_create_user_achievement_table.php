@@ -10,7 +10,9 @@ return new class extends Migration
     {
         Schema::create('user_achievement', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('user_id')->index();
+            $table->foreignIdFor(\App\Models\User::class)
+                ->constrained()
+                ->cascadeOnDelete();
             $table->foreignIdFor(\App\Models\Achievement::class)
                 ->constrained()
                 ->cascadeOnDelete();
